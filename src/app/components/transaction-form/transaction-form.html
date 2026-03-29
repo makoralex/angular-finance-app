@@ -1,0 +1,82 @@
+<h2>добавить транзакцию</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- тип транзакции -->
+  <div tuiRadioBlock>
+    <div 
+      tuiGroup
+      class="group"
+    >
+      <tui-radio-block
+        formControlName="type"
+        item="доход"
+        size="m"
+      >доход</tui-radio-block>
+      <tui-radio-block
+        formControlName="type"
+        item="расход"
+        size="m"
+      >расход</tui-radio-block>
+    </div>
+  </div>
+
+  @if (getError('type')) {
+    <div class="error">{{ getError('type') }}</div>
+  }
+
+  <!-- категория -->
+  <tui-select formControlName="category">
+    категория
+    <input tuiTextfield placeholder="выберите категорию" />
+    <tui-data-list-wrapper
+      *tuiDataList
+      [items]="categories"
+    ></tui-data-list-wrapper>
+  </tui-select>
+
+  @if (getError('category')) {
+    <div class="error">{{ getError('category') }}</div>
+  }
+
+  <!-- сумма -->
+  <tui-input-number formControlName="amount">
+    сумма
+    <input tuiTextfield />
+  </tui-input-number>
+
+  @if (getError('amount')) {
+    <div class="error">{{ getError('amount') }}</div>
+  }
+
+  <tui-input-date formControlName="date">
+    дата
+    <input tuiTextfield />
+  </tui-input-date>
+
+  @if (getError('date')) {
+    <div class="error">{{ getError('date') }}</div>
+  }
+
+  <label>
+    <input type="checkbox" formControlName="addComment" />
+    добавить комментарий?
+  </label>
+
+  @if (form.get('addComment')?.value) {
+    <tui-textarea formControlName="comment">
+      комментарий
+      <textarea 
+        tuiTextfield 
+        [appCommentValidate]="true"
+        placeholder="введите комментарий"
+      ></textarea>
+    </tui-textarea>
+
+    @if (getError('comment')) {
+      <div class="error">{{ getError('comment') }}</div>
+    }
+  }
+  
+  <button tuiButton type="submit">сохранить</button>
+</form>

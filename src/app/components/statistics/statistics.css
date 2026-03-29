@@ -1,0 +1,8 @@
+.charts {
+    display: flex;
+    gap: 60px;
+}
+
+.chart {
+    text-align: center;
+}

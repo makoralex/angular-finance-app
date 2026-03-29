@@ -1,0 +1,39 @@
+<div class="statistics">
+  <h2>статистика</h2>
+
+  <div class="charts">
+    <div class="chart">
+      <h3>доходы</h3>
+
+      @if (incomeData().values.length === 0) {
+        <div>нет данных...</div>
+      } @else {
+        <tui-ring-chart
+          size="xl"
+          [value]="incomeData().values"
+          [(activeItemIndex)]="incomeIndex"
+        >
+          <div>{{ incomeSum }} ₽</div>
+          <div>{{ incomeLabel }}</div>
+        </tui-ring-chart>
+      }
+    </div>
+
+    <div class="chart">
+      <h3>расходы</h3>
+
+      @if (expenseData().values.length === 0) {
+        <div>нет данных...</div>
+      } @else {
+        <tui-ring-chart
+          size="xl"
+          [value]="expenseData().values"
+          [(activeItemIndex)]="expenseIndex"
+        >
+          <div>{{ expenseSum }} ₽</div>
+          <div>{{ expenseLabel }}</div>
+        </tui-ring-chart>
+      }
+    </div>
+  </div>
+</div>

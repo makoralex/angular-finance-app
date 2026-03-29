@@ -1,0 +1,34 @@
+<div class="history-container">
+    <h2>история транзакций</h2>
+
+    @if (transactions.length === 0) {
+        <div class="empty-state">
+            нет транзакций. добавьте первую!
+        </div>
+    }
+
+    <div class="transactions-list">
+        @for (transaction of transactions; track transaction.id) {
+            <div 
+                class="transaction-item"
+                [class.income]="transaction.type === 'доход'"
+                [class.expense]="transaction.type === 'расход'"
+            >
+                <div class="transaction-info">
+                    <span class="category">{{ transaction.category }}</span>
+                    <span class="amount">
+                        {{ transaction.amount | transactionAmount:transaction.type }}
+                    </span>
+                </div>
+                <div class="transaction-date">
+                    {{ transaction.date | date:'dd.MM.yyyy' }}
+                </div>
+                @if (transaction.comment) {
+                    <div class="tooltip">
+                        {{ transaction.comment }}
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

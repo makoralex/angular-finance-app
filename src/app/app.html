@@ -1,2 +1,18 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<tui-root>
+    <div class="app-container">
+        <h1>трекер финансов</h1>
+        
+        <div class="content">
+            <div class="form-section">
+                <app-transaction-form></app-transaction-form>
+            </div>
+            <div class="stats-section">
+                <app-statistics></app-statistics>
+            </div>
+            
+            <div class="history-section">
+                <app-transaction-history></app-transaction-history>
+            </div>
+        </div>
+    </div>
+</tui-root>

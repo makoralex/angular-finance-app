@@ -1,9 +1,22 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { CommonModule } from "@angular/common";
+import { TransactionForm } from "./components/transaction-form/transaction-form";
+import { TuiRootModule } from '@taiga-ui/core/components/root';
+import { TuiDialogModule } from '@taiga-ui/core/components/dialog';
+import { TuiAlertModule } from '@taiga-ui/core/components/alert';
+import { TransactionHistory } from './components/transaction-history/transaction-history';
+import { Statistics } from './components/statistics/statistics';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [CommonModule, 
+            TuiRootModule, 
+            TuiDialogModule, 
+            TuiAlertModule, 
+            TransactionForm,
+            TransactionHistory,
+            Statistics
+          ],
+  standalone: true,
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.less',

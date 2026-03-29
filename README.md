@@ -1,101 +1,111 @@
-# TodoApp
+# Домашнее задание: Трекер финансов
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Задача: разработать простое приложение для учёта личных финансов.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Стек
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+- Angular 18 - 20
+- Less
+- NX
+- Taiga UI 4
 
-## Run tasks
+## 0. Технические требования
 
-To run the dev server for your app, use:
+- Выполняйте все задания в одном репозитории. Во время проверки ментор будет смотреть на директорию с компонентом соответствующего задания;
+- Создать проект при помощи NX;
+- Все компоненты, которые вы создадите в заданиях должны находиться на одной странице;
+- Использовать standalone components;
+- Хотя бы раз использовать двустороннее связывание данных (two-way data binding);
+- Хотя бы раз применить `@if` и `@for`, не использовать структурные директивы по типу `ngIf`;
+- Использовать только реактивные формы;
+- Реализовать и внедрить хотя бы один пайп (в заданиях будет указано, где лучше применить, но можно использовать и в других местах);
+- Реализовать и внедрить хотя бы одну директиву (в заданиях будет указано, где лучше применить, но можно использовать и в других местах);
+- Резрешено и крайне рекомендовано создавать вспомогательные сервисы, фасады и пр.
 
-```sh
-npx nx serve todo-app
-```
+## Обязательные задания
 
-To create a production bundle:
+### 1. Форма для добавления транзакций (25 баллов)
 
-```sh
-npx nx build todo-app
-```
+Описание: создайте форму, которая позволяет вносить доходы и расходы.
 
-To see all available targets to run for a project, run:
+#### Поля формы
 
-```sh
-npx nx show project todo-app
-```
+##### Вид транзакции
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+- Реализовать при помощи: [Block](https://taiga-ui.dev/components/block#groups);
+- Назначение: выбор типа транзакции - доход или расход.
+- Валидация:
+    - Обязательно для заполнения.
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+##### Категория транзакции
 
-## Add new projects
+- Реализовать при помощи: [Select](https://taiga-ui.dev/components/select);
+- Назначение: выбор категории транзакции;
+- Валидация:
+    - Обязательно для заполнения;
+- Списки для категорий доходов и расходов должны быть разными;
+- Наполнить списки любыми категориями (с учётом пункта выше).
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+##### Сумма транзакции
 
-Use the plugin's generator to create new projects.
+- Реализовать при помощи: [InputNumber](https://taiga-ui.dev/components/input-number#affixes) и [CurrencyPipe](https://taiga-ui.dev/pipes/currency);
+- Назначение: внесение суммы транзакции;
+- Валидация:
+    - Обязательно для заполнения;
+    - Вносимое значение не меньше 0;
+    - Вносимое значение не больше 10 000 000;
+    - Вводить можно только цифры.
 
-To generate a new application, use:
+##### Дата транзакции
 
-```sh
-npx nx g @nx/angular:app demo
-```
+- Реализовать при помощи: [InputDate](https://taiga-ui.dev/components/input-date);
+- Назначение: внесение даты транзакции;
+- Валидация:
+    - Обязательно для заполнения;
+    - Нельзя выбирать даты из будущего (завтра и так далее).
 
-To generate a new library, use:
+##### Комментарий к транзакции
 
-```sh
-npx nx g @nx/angular:lib mylib
-```
+- Реализовать при помощи: [Input](https://taiga-ui.dev/components/input) или [Textarea](https://taiga-ui.dev/components/textarea);
+- Назначение: внесение необязательного комментария для транзакции;
+- Валидация:
+    - Обязательно для заполнения если выбран чекбокс "Добавить коментарий";
+    - Длина не более 100 символов;
+- Реализовать директиву для добавления и очищения валидаторов для поля "Коментарий к транзакции". Если чекбокс "Добавить коментарий" включен - директива должна добавлять валидатор "Обязательно для заполнения" и "Длина не более 100 символов", иначе она должна очищать все валидаторы поля.
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+#### Отправка формы
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- Должна происходить по клику по кнопке;
 
-## Set up CI!
+- Клик по кнопке должен проверять валидацию полей формы;
+- Кнопка всегда должна быть активна (не `disabled`);
+- Если форма невалидна, то под всеми полями формы должны выводиться [ошибки](https://taiga-ui.dev/pipes/field-error) с уникальным текстом (придумать самостоятельно). К примеру, если не пройдено требование валидатора `required`, то ошибка должна быть "Заполните это поле", а если не пройдено требование валидатора `min(0)`, то ошибка должна быть "Введите неотрицательное число";
+- Если данные формы валидны - выведите [алерт](https://taiga-ui.dev/components/alert) об успешном сохранении данных.
 
-### Step 1
+### 2. Компонент "История транзакций" (25 баллов)
 
-To connect to Nx Cloud, run the following command:
+Описание: создайте компонент, который отображает все внесенные через форму транзакции.
 
-```sh
-npx nx connect
-```
+#### Требования
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
+- Транзакции должны сортироваться по дате;
+- Каждая транзакция должна отображать категорию и сумму;
+- При наведении курсора на транзакцию должен отображаться [коментарий](https://taiga-ui.dev/directives/hint) (если он есть);
+- Для отображения суммы транзакции напишите кастомный пайп;
+    - Пайп должен подставлять знак "+" или "-" в зависимости от типа транзакции;
+    - Пайп должен разбивать сумму на разряды пробелом, отделять дробную часть запятой, добавлять символ валюты (₽), например `- 1 000 000,00 ₽`.
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### 3. Компонент "Статистика" (10 баллов)
 
-### Step 2
+Описание: реализуйте визуальное отображение статистики доходов и расходов.
 
-Use the following command to configure a CI workflow for your workspace:
+#### Требования
 
-```sh
-npx nx g ci-workflow
-```
+- С помощью [RingChart](https://taiga-ui.dev/charts/ring-chart#labels) создайте две диаграммы (для доходов, и расходов), обобщающие информацию по категориям;
+- При наведении на сектор диаграммы должен отображаться лейбл с суммой и категорией (см. пункт With Labels в документации к RingChart).
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Дополнительные задания
 
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- Реализовать сохранение транзакций в localStorage (5 баллов);
+- Добавить анимации при добавлении транзакций (5 баллов);
+- Добавить возможность редактирования транзакций (10 баллов).

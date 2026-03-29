@@ -1,0 +1,82 @@
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.transaction-item {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    position: relative;
+    animation: slideIn 0.3s ease-out;
+    transition: all 0.2s ease-in-out;
+}
+
+.transaction-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+}
+
+.transaction-item.income .amount {
+    color: rgb(124, 170, 6);
+}
+
+.transaction-item.expense .amount {
+    color: rgb(255, 115, 0);
+}
+
+.transaction-item:hover .tooltip {
+    display: block;
+    position: absolute;
+    background: #4f4f4fb1;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+
+.transaction-item .category {
+    display: inline-block;
+    position: relative;
+}
+
+.transaction-item .tooltip {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #33333398;
+    color: white;
+    padding: 5px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-left: 8px;
+}
+
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.transaction-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-color: #ccc;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
